@@ -9,6 +9,6 @@ public interface IVideogameService
     Task<IEnumerable<VideogameDto>> GetAllAsync();
     Task<PagedResultDto<VideogameDto>> GetPagedAsync(int page, int pageSize);
     Task<PagedResultDto<VideogameDto>> GetBySellerIdAsync(Guid sellerId, int page, int pageSize);
-    Task UpdateAsync(Guid id, UpdateVideogameDto updateDto);
-    Task DeleteAsync(Guid id);
+    Task UpdateAsync(Guid id, Guid sellerId, UpdateVideogameDto updateDto);
+    Task DeleteAsync(Guid id, Guid sellerId);
 }

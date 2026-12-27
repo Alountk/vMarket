@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Videogames.Application.DTOs;
 using Videogames.Application.Services;
+using System.Security.Claims;
 
 namespace Videogames.API.Controllers;
 
@@ -46,6 +47,16 @@ public class UsersController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<UserDto>> GetById(Guid id)
     {
+        if (!TryGetAuthenticatedUserId(out var authenticatedUserId))
+        {
+            return Unauthorized();
+        }
+
+        if (id != authenticatedUserId)
+        {
+            return NotFound();
+        }
+
         var user = await _service.GetByIdAsync(id);
         if (user == null)
         {
@@ -54,18 +65,16 @@ public class UsersController : ControllerBase
         return Ok(user);
     }
 
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<UserDto>>> GetAll()
-    {
-        var users = await _service.GetAllAsync();
-        return Ok(users);
-    }
-
     [HttpGet("email/{email}")]
     public async Task<ActionResult<UserDto>> GetByEmail(string email)
     {
+        if (!TryGetAuthenticatedUserId(out var authenticatedUserId))
+        {
+            return Unauthorized();
+        }
+
         var user = await _service.GetByEmailAsync(email);
-        if (user == null)
+        if (user == null || user.Id != authenticatedUserId)
         {
             return NotFound();
         }
@@ -75,6 +84,16 @@ public class UsersController : ControllerBase
     [HttpPut("{id}")]
     public async Task<ActionResult<UserDto>> Update(Guid id, UpdateUserDto updateDto)
     {
+        if (!TryGetAuthenticatedUserId(out var authenticatedUserId))
+        {
+            return Unauthorized();
+        }
+
+        if (id != authenticatedUserId)
+        {
+            return NotFound();
+        }
+
         try
         {
             _logger.LogInformation("Updating user: {Id}", id);
@@ -96,8 +115,24 @@ public class UsersController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(Guid id)
     {
+        if (!TryGetAuthenticatedUserId(out var authenticatedUserId))
+        {
+            return Unauthorized();
+        }
+
+        if (id != authenticatedUserId)
+        {
+            return NotFound();
+        }
+
         _logger.LogInformation("Deleting user: {Id}", id);
         await _service.DeleteAsync(id);
         return NoContent();
+    }
+
+    private bool TryGetAuthenticatedUserId(out Guid userId)
+    {
+        var userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        return Guid.TryParse(userIdValue, out userId);
     }
 }
