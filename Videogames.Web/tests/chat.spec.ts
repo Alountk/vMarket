@@ -179,7 +179,7 @@ test.describe('Real-time Messaging E2E Flow', () => {
 
     await page.waitForURL(new RegExp(`/messages\\?conv=${conversationId}`), { timeout: 15000 });
     await expect(page.getByRole('heading', { name: 'Seller E2E' })).toBeVisible({ timeout: 15000 });
-    await expect(page.locator('input[placeholder="Type a message..."]')).toBeVisible({ timeout: 20000 });
+    await expect(page.locator('input[placeholder="Escribí un mensaje..."]')).toBeVisible({ timeout: 20000 });
   });
 
   test('should show verification warning when user email is not verified', async ({ page }) => {
@@ -196,7 +196,7 @@ test.describe('Real-time Messaging E2E Flow', () => {
 
     await page.goto(`/messages?conv=${conversationId}`);
     await expect(page.getByText('Email verification required')).toBeVisible({ timeout: 20000 });
-    await expect(page.locator('input[placeholder="Type a message..."]')).toBeVisible({ timeout: 20000 });
+    await expect(page.locator('input[placeholder="Escribí un mensaje..."]')).toBeVisible({ timeout: 20000 });
   });
 
   test('should enable send button only when message input has content', async ({ page }) => {
@@ -213,7 +213,7 @@ test.describe('Real-time Messaging E2E Flow', () => {
 
     await page.goto(`/messages?conv=${conversationId}`);
 
-    const input = page.locator('input[placeholder="Type a message..."]');
+    const input = page.locator('input[placeholder="Escribí un mensaje..."]');
     const submitButton = page.locator('footer button[type="submit"]');
 
     await expect(input).toBeVisible({ timeout: 20000 });
@@ -235,7 +235,7 @@ test.describe('Real-time Messaging E2E Flow', () => {
     await page.goto('/messages');
 
     await expect(page.getByText('No conversations yet. Start one from a product details page!')).toBeVisible({ timeout: 20000 });
-    await expect(page.locator('input[placeholder="Type a message..."]')).toHaveCount(0);
+    await expect(page.locator('input[placeholder="Escribí un mensaje..."]')).toHaveCount(0);
   });
 
   test('should recover chat view after going back online', async ({ page }) => {
@@ -255,7 +255,7 @@ test.describe('Real-time Messaging E2E Flow', () => {
 
       await page.goto(`/messages?conv=${conversationId}`);
 
-      const messageInput = 'input[placeholder="Type a message..."]';
+      const messageInput = 'input[placeholder="Escribí un mensaje..."]';
       await expect(page.locator(messageInput)).toBeVisible({ timeout: 20000 });
 
       await expect
