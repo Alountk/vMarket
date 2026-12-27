@@ -12,6 +12,7 @@ import { mockVideogameApi } from './support/videogame-fixture';
  */
 test.describe('category — blueprint listing sheet', () => {
   test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
     await mockVideogameApi(page);
     await page.goto('/category/ps');
     await expect(page).toHaveURL(/\/category\/ps/);
@@ -36,7 +37,7 @@ test.describe('category — blueprint listing sheet', () => {
     // category has no items it shows the blueprint empty state instead of a
     // grid. Wait deterministically for the (async) listing load to resolve —
     // the grid to appear, otherwise validate the empty state.
-    await expect.poll(() => grid.locator('a').count(), { timeout: 10000 }).toBeGreaterThan(0);
+    await expect.poll(() => grid.locator('article').count(), { timeout: 10000 }).toBeGreaterThan(0);
     const cols = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
     expect(cols).toBe(2);
 

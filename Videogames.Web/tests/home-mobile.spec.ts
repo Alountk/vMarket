@@ -35,6 +35,7 @@ test.describe('home — blueprint blueprints render', () => {
   });
 
   test('renders recently-added listings as TechCards in a 2-column grid on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
     await mockVideogameApi(page);
     await page.goto('/');
     await expect(page.getByText('RECIÉN LLEGADOS').first()).toBeVisible();
@@ -42,7 +43,7 @@ test.describe('home — blueprint blueprints render', () => {
     const grid = page.locator('[data-testid="recently-added-grid"]');
     // The grid wrapper appears once the (async) listing load resolves; a
     // seeded-empty API shows the blueprint empty state. Wait deterministically.
-    await expect.poll(() => grid.locator('a').count(), { timeout: 10000 }).toBeGreaterThan(0);
+    await expect.poll(() => grid.locator('article').count(), { timeout: 10000 }).toBeGreaterThan(0);
     const cols = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
     expect(cols).toBe(2);
   });
