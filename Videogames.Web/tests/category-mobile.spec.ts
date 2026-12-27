@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockVideogameApi } from './support/videogame-fixture';
 
 /**
  * Category — Blueprint migration (Phase 3, Work Unit 3.2).
@@ -11,6 +12,8 @@ import { test, expect } from '@playwright/test';
  */
 test.describe('category — blueprint listing sheet', () => {
   test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await mockVideogameApi(page);
     await page.goto('/category/ps');
     await expect(page).toHaveURL(/\/category\/ps/);
   });
@@ -34,15 +37,9 @@ test.describe('category — blueprint listing sheet', () => {
     // category has no items it shows the blueprint empty state instead of a
     // grid. Wait deterministically for the (async) listing load to resolve —
     // the grid to appear, otherwise validate the empty state.
-    const gridAppeared = await grid
-      .waitFor({ state: 'attached', timeout: 10000 })
-      .then(() => true)
-      .catch(() => false);
-
-    if (gridAppeared) {
-      const cols = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-      expect(cols).toBe(2);
-    }
+    await expect.poll(() => grid.locator('article').count(), { timeout: 10000 }).toBeGreaterThan(0);
+    const cols = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    expect(cols).toBe(2);
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     expect(overflow).toBe(false);

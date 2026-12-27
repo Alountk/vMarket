@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockVideogameApi } from './support/videogame-fixture';
 
 /**
  * Home — Blueprint migration (Phase 3, Work Unit 3.1).
@@ -34,21 +35,17 @@ test.describe('home — blueprint blueprints render', () => {
   });
 
   test('renders recently-added listings as TechCards in a 2-column grid on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await mockVideogameApi(page);
     await page.goto('/');
     await expect(page.getByText('RECIÉN LLEGADOS').first()).toBeVisible();
 
     const grid = page.locator('[data-testid="recently-added-grid"]');
     // The grid wrapper appears once the (async) listing load resolves; a
     // seeded-empty API shows the blueprint empty state. Wait deterministically.
-    const gridAppeared = await grid
-      .waitFor({ state: 'attached', timeout: 10000 })
-      .then(() => true)
-      .catch(() => false);
-
-    if (gridAppeared) {
-      const cols = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-      expect(cols).toBe(2);
-    }
+    await expect.poll(() => grid.locator('article').count(), { timeout: 10000 }).toBeGreaterThan(0);
+    const cols = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    expect(cols).toBe(2);
   });
 
   test('does not overflow horizontally at 375px', async ({ page }) => {

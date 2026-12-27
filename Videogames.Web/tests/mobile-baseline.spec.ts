@@ -9,6 +9,7 @@ import { test, expect } from '@playwright/test';
  */
 test.describe('mobile-chrome baseline', () => {
   test('runs under the mobile viewport with the blueprint data-theme applied', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'blueprint');
 

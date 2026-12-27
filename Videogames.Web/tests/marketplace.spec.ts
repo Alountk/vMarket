@@ -17,9 +17,9 @@ test.describe('Marketplace Flow', () => {
     await expect(page.locator('h1')).toBeVisible();
     
     // Verify some categories
-    await expect(page.getByRole('heading', { level: 3, name: 'PlayStation' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 3, name: 'Nintendo' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 3, name: 'Xbox' })).toBeVisible();
+    await expect(page.getByText('PLAYSTATION', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('NINTENDO', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('XBOX', { exact: true }).first()).toBeVisible();
   });
 
   test('should navigate to category and show subcategories', async ({ page }) => {
@@ -35,7 +35,7 @@ test.describe('Marketplace Flow', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'PlayStation' })).toBeVisible();
     
     // Verify subcategories are visible in the sidebar
-    await expect(page.locator('aside')).toContainText('Videogames');
+    await expect(page.locator('aside')).toContainText('FILTROS');
   });
 
   test('should require login to access Sell page', async ({ page }) => {
@@ -90,10 +90,10 @@ test.describe('Marketplace Flow', () => {
     await uploadCoverImage(page, TEST_IMAGE_PATH, 2);
     
     // Submit
-    await page.getByRole('button', { name: 'Publish Listing' }).click();
+    await page.getByRole('button', { name: /PUBLICAR COMPONENTE/i }).click();
     
     // 4. Verify redirection to home
-    await expect(page).toHaveURL('http://localhost:3000/');
+    await expect(page).toHaveURL('/');
   });
 
   test('should let a registered user create an item and see it listed', async ({ page }) => {
@@ -124,8 +124,8 @@ test.describe('Marketplace Flow', () => {
     await mockImageUpload(page, 'e2e-created-item-image.png');
     await uploadCoverImage(page, TEST_IMAGE_PATH, 1);
 
-    await page.getByRole('button', { name: 'Publish Listing' }).click();
-    await expect(page).toHaveURL('http://localhost:3000/', { timeout: 15000 });
+    await page.getByRole('button', { name: /PUBLICAR COMPONENTE/i }).click();
+    await expect(page).toHaveURL('/', { timeout: 15000 });
 
     await expect(page.getByRole('link', { name: 'Sell Now' })).toBeVisible();
   });
