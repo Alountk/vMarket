@@ -1,44 +1,30 @@
-# Verification Walkthrough
+# Comprobación manual de flujos
 
-## Prerequisites
-- .NET API running on `http://localhost:5017` (or configured port).
-- Next.js frontend running on `http://localhost:3000`.
+## Requisitos
 
-## Verification Steps
+- API activa (habitualmente `http://localhost:5017`).
+- Frontend activo (habitualmente `http://localhost:3000`).
+- PostgreSQL y MinIO/S3 si se van a probar persistencia y carga de imágenes.
+- SMTP configurado para recibir códigos de verificación. Si no está configurado, el envío de email no se puede validar de extremo a extremo.
 
-### 1. User Registration
-- Navigate to `http://localhost:3000/register`.
-- Fill in the form with valid details.
-- Submit.
-- **Expected**: Redirect to Home or Login.
+## Flujos
 
-### 2. User Login
-- Navigate to `http://localhost:3000/login`.
-- Enter credentials used in registration.
-- Submit.
-- **Expected**: Redirect to Home. Navbar shows "Welcome, [Name]".
+1. **Explorar catálogo:** abre la portada, entra en una categoría y abre el detalle de un anuncio.
+2. **Registro y verificación:** crea una cuenta, solicita el código de email y confírmalo en `/register/confirm`.
+3. **Inicio de sesión:** entra con la cuenta y comprueba el estado de sesión en la navegación.
+4. **Publicar anuncio:** con email verificado, abre `/create`, completa datos y guarda. Revisa el anuncio en catálogo y en `/dashboard`.
+5. **Conversación:** desde el detalle de otro vendedor inicia una conversación; abre `/messages`, selecciona el hilo y envía un mensaje. Se requiere PostgreSQL.
+6. **Perfil:** abre `/profile`, actualiza datos permitidos y comprueba el resultado.
+7. **Imágenes:** publica un anuncio con imagen y verifica previsualización y persistencia. El flujo requiere MinIO/S3.
 
-### 3. Create Videogame
-- Click "Add New Game" on Home page.
-- Fill in details (English Name, Console, Release Date required).
-- Submit.
-- **Expected**: Redirect to Home. New game appears in the list.
+## Comprobaciones automáticas
 
-### 4. List Videogames
-- Verify the newly created game is displayed on the Home page.
-- Verify details (Name, Console, State) are correct.
+Desde la carpeta del frontend:
 
-### 5. Update User Profile
-- Click "Profile" in Navbar.
-- Change First Name or Last Name.
-- Click "Update Profile".
-- **Expected**: Success message. Navbar updates with new name (might need refresh or re-login if state isn't reactive immediately, but context should handle it).
+```bash
+npm run lint
+npm run build
+npm run test:e2e
+```
 
-### 6. Delete Videogame
-- On Home page, click "Delete" on a game.
-- Confirm dialog.
-- **Expected**: Game is removed from the list.
-
-## Notes
-- Ensure API CORS is configured to allow `http://localhost:3000`.
-- If API calls fail, check browser console and API logs.
+Playwright inicia web en `3100` y API en `5017`. Algunos escenarios dependen de la configuración de base de datos, email y almacenamiento. Los botones de acceso social están desactivados hasta configurar los proveedores.
