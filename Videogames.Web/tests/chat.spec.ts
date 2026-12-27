@@ -260,7 +260,7 @@ test.describe('Real-time Messaging E2E Flow', () => {
 
       await expect
         .poll(async () => {
-          const candidates = ['Online', 'Connecting...', 'Reconnecting...', 'Offline'];
+          const candidates = ['ONLINE', 'CONNECTING...', 'RECONNECTING...', 'OFFLINE'];
           for (const label of candidates) {
             const visible = await statusLabel(page, label).isVisible().catch(() => false);
             if (visible) return label;
@@ -273,8 +273,8 @@ test.describe('Real-time Messaging E2E Flow', () => {
 
       await expect
         .poll(async () => {
-          const reconnectingVisible = await statusLabel(page, 'Reconnecting...').isVisible().catch(() => false);
-          const offlineVisible = await statusLabel(page, 'Offline').isVisible().catch(() => false);
+          const reconnectingVisible = await statusLabel(page, 'RECONNECTING...').isVisible().catch(() => false);
+          const offlineVisible = await statusLabel(page, 'OFFLINE').isVisible().catch(() => false);
           return reconnectingVisible || offlineVisible;
         }, { timeout: 20000 })
         .toBeTruthy();
@@ -285,7 +285,7 @@ test.describe('Real-time Messaging E2E Flow', () => {
 
       await expect
         .poll(async () => {
-          const candidates = ['Online', 'Connecting...', 'Reconnecting...', 'Offline'];
+          const candidates = ['ONLINE', 'CONNECTING...', 'RECONNECTING...', 'OFFLINE'];
           for (const label of candidates) {
             const visible = await statusLabel(page, label).isVisible().catch(() => false);
             if (visible) return label;
