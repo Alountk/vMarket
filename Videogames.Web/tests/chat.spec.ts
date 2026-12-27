@@ -173,7 +173,7 @@ test.describe('Real-time Messaging E2E Flow', () => {
 
     await page.goto(`/product/${videogameId}`);
 
-    const contactSellerButton = page.getByRole('button', { name: /Contact Seller/i });
+    const contactSellerButton = page.getByRole('button', { name: /CONTACTAR VENDEDOR/i });
     await expect(contactSellerButton).toBeVisible({ timeout: 30000 });
     await contactSellerButton.click();
 

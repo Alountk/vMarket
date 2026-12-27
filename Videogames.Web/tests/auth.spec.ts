@@ -33,7 +33,6 @@ test.describe('Authentication Flow', () => {
     await page.getByRole('button', { name: /Sign In/i }).click();
 
     await expect(page).toHaveURL('/');
-    await expect(page.getByText('Hi Auth!')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
   });
 

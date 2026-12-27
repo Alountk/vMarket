@@ -17,9 +17,9 @@ test.describe('Marketplace Flow', () => {
     await expect(page.locator('h1')).toBeVisible();
     
     // Verify some categories
-    await expect(page.getByText('PlayStation', { exact: true }).first()).toBeVisible();
-    await expect(page.getByText('Nintendo', { exact: true }).first()).toBeVisible();
-    await expect(page.getByText('Xbox', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('PLAYSTATION', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('NINTENDO', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('XBOX', { exact: true }).first()).toBeVisible();
   });
 
   test('should navigate to category and show subcategories', async ({ page }) => {
