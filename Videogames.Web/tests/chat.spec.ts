@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import crypto from 'node:crypto';
 
-const JWT_SECRET = 'ThisIsAStrongSecretKeyForDevelopmentOnly123!';
+const JWT_SECRET = process.env.CI_JWT_SECRET ?? 'ThisIsAStrongSecretKeyForDevelopmentOnly123!';
 const JWT_ISSUER = 'VideogamesAPI';
 const JWT_AUDIENCE = 'VideogamesClient';
 

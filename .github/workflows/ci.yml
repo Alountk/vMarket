@@ -78,8 +78,12 @@ jobs:
         working-directory: Videogames.Web
         run: npm run test:e2e
         env:
-          # Ensuring Playwright handles the webserver internally via config
           CI: true
+          CI_JWT_SECRET: ${{ secrets.CI_JWT_SECRET }}
+          JwtSettings__Secret: ${{ secrets.CI_JWT_SECRET }}
+          JwtSettings__Issuer: VideogamesAPI
+          JwtSettings__Audience: VideogamesClient
+          JwtSettings__ExpiryMinutes: 60
 
       - name: Summarize Playwright results
         if: always()
