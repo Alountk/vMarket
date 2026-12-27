@@ -12,7 +12,7 @@ env:
 jobs:
   backend-ci:
     name: Backend CI (.NET)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -32,7 +32,7 @@ jobs:
 
   frontend-ci:
     name: Frontend CI (Next.js & Playwright)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
