@@ -4,7 +4,7 @@
 
 services:
   api:
-    image: ghcr.io/alountk/vmarket-api:main-66-e6a0ce0
+    image: ghcr.io/alountk/vmarket-api:main-67-551e29f
     pull_policy: always
     restart: unless-stopped
     ports:
@@ -33,7 +33,7 @@ services:
       - app-network
 
   web:
-    image: ghcr.io/alountk/vmarket-web:main-66-e6a0ce0
+    image: ghcr.io/alountk/vmarket-web:main-67-551e29f
     pull_policy: always
     restart: unless-stopped
     ports:
