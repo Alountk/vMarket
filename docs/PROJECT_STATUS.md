@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Revisión del repositorio: **27 de diciembre de 2026**. Esta revisión es estática; no confirma la salud del despliegue ni el estado de servicios externos.
+Revisión del repositorio: **28 de diciembre de 2026**. Esta revisión no confirma la salud del despliegue ni el estado de servicios externos.
 
 ## Resumen
 
@@ -32,7 +32,7 @@ vMarket tiene una base full stack amplia y funcionalidades principales implement
 
 ## Riesgos y deuda visible
 
-1. **Credenciales e incidente previo:** `SECURITY.md` registra una exposición de secretos y no demuestra que la rotación esté completada. Confirmar rotación con los operadores y revisar accesos/logs. No usar valores del informe antiguo. El escaneo actual de CI no cubre historia.
+1. **Credenciales e incidente previo:** `SECURITY.md` registra una exposición histórica. Gitleaks 8.30.1 revisó localmente los 276 commits disponibles y halló dos coincidencias sin mostrar valores: un JWT de pruebas E2E y otra referencia histórica en `SECURITY.md`. El escaneo actual de CI usa checkout superficial y no cubre historia completa. Operaciones debe confirmar rotación y revisión de accesos; no se verificó si la referencia histórica representa una credencial activa.
 2. **Datos volátiles en desarrollo:** el fallback en memoria permite chat, pero conversaciones y mensajes se pierden al reiniciar.
 3. **Autorización de recursos y chat:** aplicado mediante el PR #30, ya squash-mergeado con CI verde. Los controles limitan perfiles al usuario autenticado, escrituras de anuncios al vendedor y operaciones de chat a participantes.
 4. **Documentación histórica desactualizada:** se consolidó el roadmap en este archivo; cualquier cambio de alcance debe actualizar aquí la tabla y los próximos pasos.
@@ -40,8 +40,8 @@ vMarket tiene una base full stack amplia y funcionalidades principales implement
 
 ## Roadmap propuesto
 
-1. Confirmar rotación de credenciales, estado de acceso y controles de secretos.
-2. Revisar el historial Git por secretos históricos y acordar reescritura solo con consumidores del repositorio.
-3. Ejecutar y documentar auditoría de imágenes en el entorno real; definir respaldo y restauración.
+1. Confirmar con operaciones la rotación de credenciales históricas y revisión de accesos/logs.
+2. Determinar si la referencia histórica de `SECURITY.md` era una credencial y coordinar cualquier reescritura con consumidores del repositorio.
+3. Ejecutar la auditoría de imágenes en el entorno real con configuración de DB y MinIO; definir respaldo y restauración. Esa configuración no está disponible en el entorno local actual.
 4. Definir alcance del dashboard de actividad y de búsqueda avanzada.
 5. Activar OAuth y pagos cuando existan credenciales, requisitos de producto y pruebas de extremo a extremo.

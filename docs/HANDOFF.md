@@ -1,12 +1,13 @@
 # Handoff de vMarket
 
-Punto de entrada para retomar trabajo en el repositorio. Estado revisado el 27 de diciembre de 2026; no se verificó el despliegue en vivo.
+Punto de entrada para retomar trabajo en el repositorio. Estado revisado el 28 de diciembre de 2026; no se verificó el despliegue en vivo.
 
 ## Primero
 
 1. Revisar [estado y roadmap](PROJECT_STATUS.md).
-2. Confirmar con operaciones que los secretos mencionados históricamente en [SECURITY.md](../SECURITY.md) se rotaron y que se revisaron los registros de acceso. El repositorio no puede confirmar estas acciones.
-3. El fallback en memoria incluye chat para desarrollo local; sus conversaciones y mensajes se pierden al reiniciar. Usa PostgreSQL si necesitas persistencia.
+2. Confirmar con operaciones que los secretos mencionados históricamente en [SECURITY.md](../SECURITY.md) se rotaron y que se revisaron los registros de acceso. Un escaneo local de 276 commits encontró dos coincidencias sin mostrar valores: un JWT de pruebas E2E y otra referencia histórica en `SECURITY.md`. El repositorio no puede confirmar rotación ni revisión de accesos; no copies valores detectados a issues o logs.
+3. La auditoría real de imágenes necesita `AUDIT_DB_CONNECTION_STRING` y `AUDIT_MINIO_ENDPOINT`, `AUDIT_MINIO_USER`, `AUDIT_MINIO_SECRET` y `AUDIT_MINIO_BUCKET`. No hay variables `AUDIT_*` disponibles en el entorno local actual.
+4. El fallback en memoria incluye chat para desarrollo local; sus conversaciones y mensajes se pierden al reiniciar. Usa PostgreSQL si necesitas persistencia.
 
 ## Comandos habituales
 
