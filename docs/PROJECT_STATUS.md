@@ -25,13 +25,14 @@ vMarket tiene una base full stack amplia y funcionalidades principales implement
 ## CI y entrega
 
 - `.github/workflows/ci.yml` restaura, compila y ejecuta pruebas .NET; para frontend ejecuta `npm ci`, lint, build de producción y pruebas Playwright bloqueantes.
+- El mismo workflow escanea el árbol actual con Gitleaks y falla al detectar un secreto. El checkout superficial no audita el historial completo.
 - `.github/workflows/docker-release.yml` publica imágenes versionadas y actualiza los manifiestos de deploy.
 - `deploy/release.json` contiene el tag inmutable de la última release que terminó de publicar CI. Ese valor cambia con cada push a `main`; no acredita por sí solo la salud del servicio.
 - No se consultó el servicio en producción. La presencia de un tag o manifiesto no acredita que el despliegue esté sano o actualizado.
 
 ## Riesgos y deuda visible
 
-1. **Credenciales e incidente previo:** `SECURITY.md` registra una exposición de secretos y no demuestra que la rotación esté completada. Confirmar rotación con los operadores y revisar accesos/logs. No usar valores del informe antiguo.
+1. **Credenciales e incidente previo:** `SECURITY.md` registra una exposición de secretos y no demuestra que la rotación esté completada. Confirmar rotación con los operadores y revisar accesos/logs. No usar valores del informe antiguo. El escaneo actual de CI no cubre historia.
 2. **Modo en memoria incompleto:** no registra implementación de `IChatService`; el chat requiere configuración PostgreSQL.
 3. **Autorización de recursos y chat:** aplicado mediante el PR #30, ya squash-mergeado con CI verde. Los controles limitan perfiles al usuario autenticado, escrituras de anuncios al vendedor y operaciones de chat a participantes.
 4. **Documentación histórica desactualizada:** se consolidó el roadmap en este archivo; cualquier cambio de alcance debe actualizar aquí la tabla y los próximos pasos.
@@ -40,6 +41,7 @@ vMarket tiene una base full stack amplia y funcionalidades principales implement
 ## Roadmap propuesto
 
 1. Confirmar rotación de credenciales, estado de acceso y controles de secretos.
-2. Ejecutar y documentar auditoría de imágenes en el entorno real; definir respaldo y restauración.
-3. Definir alcance del dashboard de actividad y de búsqueda avanzada.
-4. Activar OAuth y pagos cuando existan credenciales, requisitos de producto y pruebas de extremo a extremo.
+2. Revisar el historial Git por secretos históricos y acordar reescritura solo con consumidores del repositorio.
+3. Ejecutar y documentar auditoría de imágenes en el entorno real; definir respaldo y restauración.
+4. Definir alcance del dashboard de actividad y de búsqueda avanzada.
+5. Activar OAuth y pagos cuando existan credenciales, requisitos de producto y pruebas de extremo a extremo.

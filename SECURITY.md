@@ -13,7 +13,8 @@ No se debe copiar ningún secreto histórico desde commits, logs o copias del in
 - `.gitignore` excluye `.env`, `.env.local` y otros `.env.*`; permite `.env.example` y `.env.portainer.example`.
 - Los archivos de ejemplo deben contener solo placeholders y configuración local ficticia.
 - `Videogames.API` rechaza claves JWT menores a 32 bytes.
-- En los workflows actuales no aparece un paso dedicado de escaneo de secretos. Añadir uno y configurarlo para bloquear credenciales detectadas es una tarea pendiente.
+- El workflow de CI ejecuta Gitleaks y falla si detecta un secreto en el árbol actual del checkout.
+- El checkout de CI usa profundidad 1. Este escaneo no revisa el historial completo de Git ni sustituye la auditoría histórica de credenciales.
 
 Estos controles no prueban que el historial de Git esté libre de secretos. Una credencial eliminada de la rama actual puede seguir presente en commits anteriores; coordina la revisión histórica y cualquier reescritura con quienes consumen el repositorio.
 
