@@ -57,6 +57,8 @@ public class ChatService : IChatService
 
     public async Task<MessageDto> SendMessageAsync(Guid conversationId, Guid senderId, string text)
     {
+        await EnsureConversationParticipantAsync(conversationId, senderId);
+
         var message = new Message
         {
             Id = Guid.NewGuid(),
@@ -96,11 +98,7 @@ public class ChatService : IChatService
 
     public async Task<IEnumerable<MessageDto>> GetConversationMessagesAsync(Guid conversationId, Guid userId)
     {
-        // Security check: ensure user is part of conversation
-        var isParticipant = await _context.Conversations
-            .AnyAsync(c => c.Id == conversationId && (c.BuyerId == userId || c.SellerId == userId));
-
-        if (!isParticipant) throw new UnauthorizedAccessException();
+        await EnsureConversationParticipantAsync(conversationId, userId);
 
         var messages = await _context.Messages
             .Where(m => m.ConversationId == conversationId)
@@ -117,8 +115,18 @@ public class ChatService : IChatService
         ));
     }
 
+    public async Task EnsureConversationParticipantAsync(Guid conversationId, Guid userId)
+    {
+        var isParticipant = await _context.Conversations
+            .AnyAsync(c => c.Id == conversationId && (c.BuyerId == userId || c.SellerId == userId));
+
+        if (!isParticipant) throw new UnauthorizedAccessException();
+    }
+
     public async Task MarkAsReadAsync(Guid conversationId, Guid userId)
     {
+        await EnsureConversationParticipantAsync(conversationId, userId);
+
         var unread = await _context.Messages
             .Where(m => m.ConversationId == conversationId && m.SenderId != userId && !m.IsRead)
             .ToListAsync();

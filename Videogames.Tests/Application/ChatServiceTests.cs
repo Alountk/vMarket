@@ -112,6 +112,24 @@ public class ChatServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task SendMessageAsync_Throws_WhenSenderIsNotParticipant()
+    {
+        var buyer = CreateUser("buyer@example.com", "Buyer", "One");
+        var seller = CreateUser("seller@example.com", "Seller", "One");
+        var stranger = CreateUser("stranger@example.com", "Stranger", "Three");
+        var videogame = CreateVideogame(seller.Id, "Halo Example");
+        _context.Users.AddRange(buyer, seller, stranger);
+        _context.Videogames.Add(videogame);
+        await _context.SaveChangesAsync();
+        var conversation = await _service.StartConversationAsync(videogame.Id, buyer.Id);
+
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(
+            () => _service.SendMessageAsync(conversation.Id, stranger.Id, "Unauthorized message"));
+
+        Assert.Empty(await _context.Messages.ToListAsync());
+    }
+
+    [Fact]
     public async Task MarkAsReadAsync_MarksIncomingMessagesAsRead()
     {
         var buyer = CreateUser("buyer@example.com", "Buyer", "One");
@@ -129,6 +147,25 @@ public class ChatServiceTests : IDisposable
 
         var stored = await _context.Messages.SingleAsync();
         Assert.True(stored.IsRead);
+    }
+
+    [Fact]
+    public async Task MarkAsReadAsync_Throws_WhenUserIsNotParticipant()
+    {
+        var buyer = CreateUser("buyer@example.com", "Buyer", "One");
+        var seller = CreateUser("seller@example.com", "Seller", "One");
+        var stranger = CreateUser("stranger@example.com", "Stranger", "Three");
+        var videogame = CreateVideogame(seller.Id, "Halo Example");
+        _context.Users.AddRange(buyer, seller, stranger);
+        _context.Videogames.Add(videogame);
+        await _context.SaveChangesAsync();
+        var conversation = await _service.StartConversationAsync(videogame.Id, buyer.Id);
+        await _service.SendMessageAsync(conversation.Id, seller.Id, "Incoming message");
+
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(
+            () => _service.MarkAsReadAsync(conversation.Id, stranger.Id));
+
+        Assert.False((await _context.Messages.SingleAsync()).IsRead);
     }
 
     public void Dispose()

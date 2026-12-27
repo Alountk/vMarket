@@ -28,7 +28,7 @@ vMarket tiene una base full stack amplia y funcionalidades principales implement
 - Las pruebas Playwright continúan con `continue-on-error`, por lo que un fallo E2E no hace fallar el workflow.
 - CI no tiene un paso dedicado de `next build`; la build web sí se ejecuta al construir la imagen Docker de release.
 - `.github/workflows/docker-release.yml` publica imágenes versionadas y actualiza los manifiestos de deploy.
-- `deploy/release.json` apunta a `main-60-273fd3d`. El HEAD revisado (`5e07403`) es una actualización del manifest; el tag indicado corresponde al código de aplicación desplegable que la release workflow registró.
+- `deploy/release.json` apunta a `main-62-18f82d4`; `6ceec63` es la actualización del manifest posterior al merge del cambio de CI.
 - No se consultó el servicio en producción. La presencia de un tag o manifiesto no acredita que el despliegue esté sano o actualizado.
 
 ## Riesgos y deuda visible
@@ -36,7 +36,7 @@ vMarket tiene una base full stack amplia y funcionalidades principales implement
 1. **Credenciales e incidente previo:** `SECURITY.md` registra una exposición de secretos y no demuestra que la rotación esté completada. Confirmar rotación con los operadores y revisar accesos/logs. No usar valores del informe antiguo.
 2. **Pruebas E2E no bloqueantes:** los fallos pueden quedar como advertencia y no impedir merge/release.
 3. **Modo en memoria incompleto:** no registra implementación de `IChatService`; el chat requiere configuración PostgreSQL.
-4. **Autorización de SignalR:** `ChatHub.JoinConversation` agrega la conexión al grupo por ID sin comprobar que el usuario sea participante. Validar membresía en el servidor antes de permitir la suscripción.
+4. **Autorización de recursos y chat:** la rama del issue #29 restringe lecturas/mutaciones de usuarios, edición/borrado de anuncios al vendedor y operaciones de chat a participantes. La verificación queda pendiente de CI y merge.
 5. **Documentación histórica desactualizada:** se consolidó el roadmap en este archivo; cualquier cambio de alcance debe actualizar aquí la tabla y los próximos pasos.
 6. **Servicios externos necesarios:** SMTP, RAWG, OAuth y almacenamiento dependen de configuración externa y no se validan solo leyendo el repositorio.
 

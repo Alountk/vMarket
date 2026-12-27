@@ -16,20 +16,19 @@ El registro de usuario se realiza mediante `POST /Users`.
 
 ## Users
 
-Todos los endpoints requieren autenticación excepto `POST /Users`.
+Todos los endpoints requieren autenticación excepto `POST /Users`. Las consultas y mutaciones por ID/email quedan limitadas al usuario del token. No hay un endpoint de listado de usuarios.
 
 | Método | Ruta | Descripción |
 | --- | --- | --- |
 | `POST` | `/Users` | Crea una cuenta; devuelve `AuthResponseDto` (token y usuario) |
 | `GET` | `/Users/{id}` | Obtiene usuario |
-| `GET` | `/Users` | Lista usuarios |
 | `GET` | `/Users/email/{email}` | Busca por email |
 | `PUT` | `/Users/{id}` | Actualiza perfil; devuelve usuario actualizado |
 | `DELETE` | `/Users/{id}` | Elimina usuario |
 
 ## Videogames
 
-Lecturas de catálogo son públicas. Las escrituras y el dashboard requieren autenticación. `POST /Videogames` requiere además email verificado.
+Lecturas de catálogo son públicas. Las escrituras y el dashboard requieren autenticación. `POST /Videogames` requiere además email verificado. Solo el vendedor propietario puede actualizar o eliminar su anuncio.
 
 | Método | Ruta | Descripción |
 | --- | --- | --- |
@@ -42,7 +41,7 @@ Lecturas de catálogo son públicas. Las escrituras y el dashboard requieren aut
 
 ## Chat
 
-Los endpoints requieren autenticación. Iniciar una conversación también requiere email verificado.
+Los endpoints requieren autenticación. Iniciar una conversación también requiere email verificado. Solo comprador y vendedor pueden leer mensajes, entrar al grupo SignalR, enviar mensajes o marcarlos como leídos.
 
 | Método | Ruta | Descripción |
 | --- | --- | --- |

@@ -94,4 +94,55 @@ public class VideogameServiceTests
         // Assert
         Assert.Null(result);
     }
+
+    [Fact]
+    public async Task UpdateAsync_ShouldThrow_WhenSellerDoesNotOwnVideogame()
+    {
+        var sellerId = Guid.NewGuid();
+        var otherSellerId = Guid.NewGuid();
+        var videogame = new Videogame { Id = Guid.NewGuid(), SellerId = sellerId };
+        _repositoryMock.Setup(repository => repository.GetByIdAsync(videogame.Id))
+            .ReturnsAsync(videogame);
+
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(
+            () => _service.UpdateAsync(videogame.Id, otherSellerId, CreateUpdateDto()));
+
+        _repositoryMock.Verify(repository => repository.UpdateAsync(It.IsAny<Videogame>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task DeleteAsync_ShouldThrow_WhenSellerDoesNotOwnVideogame()
+    {
+        var sellerId = Guid.NewGuid();
+        var otherSellerId = Guid.NewGuid();
+        var videogame = new Videogame { Id = Guid.NewGuid(), SellerId = sellerId };
+        _repositoryMock.Setup(repository => repository.GetByIdAsync(videogame.Id))
+            .ReturnsAsync(videogame);
+
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(
+            () => _service.DeleteAsync(videogame.Id, otherSellerId));
+
+        _repositoryMock.Verify(repository => repository.DeleteAsync(It.IsAny<Guid>()), Times.Never);
+    }
+
+    private static UpdateVideogameDto CreateUpdateDto() => new(
+        "Game",
+        new List<LocalizedName>(),
+        string.Empty,
+        string.Empty,
+        "Switch",
+        new List<string>(),
+        new List<string>(),
+        GameState.Released,
+        DateTime.UtcNow.Date,
+        "1.0",
+        "Description",
+        string.Empty,
+        8,
+        50,
+        45,
+        0,
+        80,
+        0,
+        new List<GameContent>());
 }

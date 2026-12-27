@@ -86,6 +86,56 @@ public class VideogamesControllerTests
         _serviceMock.Verify(s => s.GetBySellerIdAsync(sellerId, 1, 20), Times.Once);
     }
 
+    [Fact]
+    public async Task Update_ShouldPassAuthenticatedSellerIdToService()
+    {
+        var sellerId = Guid.NewGuid();
+        var videogameId = Guid.NewGuid();
+        SetAuthenticatedUser(sellerId);
+        _serviceMock.Setup(service => service.UpdateAsync(videogameId, sellerId, It.IsAny<UpdateVideogameDto>()))
+            .Returns(Task.CompletedTask);
+
+        var result = await _controller.Update(videogameId, CreateUpdateDto());
+
+        Assert.IsType<NoContentResult>(result);
+        _serviceMock.Verify(service => service.UpdateAsync(videogameId, sellerId, It.IsAny<UpdateVideogameDto>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Delete_ShouldReturnForbid_WhenServiceRejectsSellerOwnership()
+    {
+        var sellerId = Guid.NewGuid();
+        var videogameId = Guid.NewGuid();
+        SetAuthenticatedUser(sellerId);
+        _serviceMock.Setup(service => service.DeleteAsync(videogameId, sellerId))
+            .ThrowsAsync(new UnauthorizedAccessException());
+
+        var result = await _controller.Delete(videogameId);
+
+        Assert.IsType<ForbidResult>(result);
+    }
+
+    private static UpdateVideogameDto CreateUpdateDto() => new(
+        "Game",
+        new List<LocalizedName>(),
+        string.Empty,
+        string.Empty,
+        "Switch",
+        new List<string>(),
+        new List<string>(),
+        GameState.Released,
+        DateTime.UtcNow.Date,
+        "1.0",
+        "Description",
+        string.Empty,
+        8,
+        50,
+        45,
+        0,
+        80,
+        0,
+        new List<GameContent>());
+
     private void SetAuthenticatedUser(Guid userId)
     {
         _controller.ControllerContext = new ControllerContext

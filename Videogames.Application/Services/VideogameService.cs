@@ -72,13 +72,17 @@ public class VideogameService : IVideogameService
         return new PagedResultDto<VideogameDto>(dtos, totalCount, page, pageSize, hasMore);
     }
 
-    public async Task UpdateAsync(Guid id, UpdateVideogameDto updateDto)
+    public async Task UpdateAsync(Guid id, Guid sellerId, UpdateVideogameDto updateDto)
     {
         var existing = await _repository.GetByIdAsync(id);
         if (existing == null)
         {
-            // In a real app, we might throw a NotFoundException here
-            return;
+            throw new KeyNotFoundException($"Videogame with ID '{id}' was not found");
+        }
+
+        if (existing.SellerId != sellerId)
+        {
+            throw new UnauthorizedAccessException();
         }
 
         existing.EnglishName = updateDto.EnglishName;
@@ -104,8 +108,19 @@ public class VideogameService : IVideogameService
         await _repository.UpdateAsync(existing);
     }
 
-    public async Task DeleteAsync(Guid id)
+    public async Task DeleteAsync(Guid id, Guid sellerId)
     {
+        var existing = await _repository.GetByIdAsync(id);
+        if (existing == null)
+        {
+            throw new KeyNotFoundException($"Videogame with ID '{id}' was not found");
+        }
+
+        if (existing.SellerId != sellerId)
+        {
+            throw new UnauthorizedAccessException();
+        }
+
         await _repository.DeleteAsync(id);
     }
 
