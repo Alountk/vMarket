@@ -65,7 +65,7 @@ function buildMockUser(seed: number, emailVerified = true) {
 
 async function setupChatApiMocks(page: Page, seed: number, options?: { emailVerified?: boolean }) {
   const videogameId = `game-${seed}`;
-  const conversationId = `conv-${seed}`;
+  const conversationId = `33333333-3333-3333-3333-${String(seed).slice(-12).padStart(12, '0')}`;
   const emailVerified = options?.emailVerified ?? true;
   const mockUser = buildMockUser(seed, emailVerified);
 

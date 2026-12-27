@@ -15,7 +15,7 @@ vMarket tiene una base full stack amplia y funcionalidades principales implement
 | Verificación de email | Implementada | Envío/confirmación de código; requisito para publicar e iniciar chat |
 | Publicar y administrar anuncios | Implementado | El dashboard lista anuncios del vendedor |
 | Imágenes | Implementado | S3/MinIO, URL prefirmada y rutas multipart de compatibilidad |
-| Chat | Implementado con PostgreSQL | API, SignalR, cliente web y pantallas; no hay servicio de chat registrado en el fallback en memoria |
+| Chat | Implementado | API, SignalR, cliente web y pantallas; PostgreSQL persiste conversaciones y el fallback en memoria las pierde al reiniciar |
 | Google/Apple | Parcial | Hay endpoints/andamiaje; UI social desactivada hasta configurar proveedores |
 | Dashboard de actividad | Pendiente | Favoritos e historial de compra/intercambio no forman parte del dashboard actual |
 | Pagos | Pendiente | No hay checkout integrado |
@@ -33,7 +33,7 @@ vMarket tiene una base full stack amplia y funcionalidades principales implement
 ## Riesgos y deuda visible
 
 1. **Credenciales e incidente previo:** `SECURITY.md` registra una exposición de secretos y no demuestra que la rotación esté completada. Confirmar rotación con los operadores y revisar accesos/logs. No usar valores del informe antiguo. El escaneo actual de CI no cubre historia.
-2. **Modo en memoria incompleto:** no registra implementación de `IChatService`; el chat requiere configuración PostgreSQL.
+2. **Datos volátiles en desarrollo:** el fallback en memoria permite chat, pero conversaciones y mensajes se pierden al reiniciar.
 3. **Autorización de recursos y chat:** aplicado mediante el PR #30, ya squash-mergeado con CI verde. Los controles limitan perfiles al usuario autenticado, escrituras de anuncios al vendedor y operaciones de chat a participantes.
 4. **Documentación histórica desactualizada:** se consolidó el roadmap en este archivo; cualquier cambio de alcance debe actualizar aquí la tabla y los próximos pasos.
 5. **Servicios externos necesarios:** SMTP, RAWG, OAuth y almacenamiento dependen de configuración externa y no se validan solo leyendo el repositorio.

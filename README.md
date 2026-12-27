@@ -68,7 +68,7 @@ El backend separa dominio, casos de uso, infraestructura y API:
 
    La web queda disponible en `http://localhost:3000`.
 
-La API requiere una clave JWT de al menos 32 bytes. Para correo de confirmación configura SMTP. Las cargas de imágenes requieren MinIO/S3. Si no se configura PostgreSQL, el backend usa repositorios en memoria; ese modo no incluye servicio de chat.
+La API requiere una clave JWT de al menos 32 bytes. Para correo de confirmación configura SMTP. Las cargas de imágenes requieren MinIO/S3. Si no se configura PostgreSQL, el backend usa repositorios en memoria, incluido el chat; los datos se pierden al reiniciar.
 
 ## Verificación
 

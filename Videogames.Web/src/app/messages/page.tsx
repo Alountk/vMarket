@@ -83,12 +83,21 @@ function MessagesPageContent() {
     try {
       const history = await chatService.getMessages(conv.id);
       setMessages(history);
+    } catch {
+      setHistoryError("We could not load this conversation. Please try another chat or retry.");
+      setHistoryLoading(false);
+      return;
+    }
+
+    setHistoryLoading(false);
+
+    // Keep the loaded history visible when real-time joining or read receipts fail.
+    // The conversation API has already confirmed that the user can read this chat.
+    try {
       await joinConversation(conv.id);
       await chatService.markAsRead(conv.id);
     } catch {
-      setHistoryError("We could not load this conversation. Please try another chat or retry.");
-    } finally {
-      setHistoryLoading(false);
+      // Real-time status is surfaced separately from conversation history.
     }
   }, [activeConversationId, chatService, joinConversation, leaveConversation, setActiveConversationId, setMessages]);
 
