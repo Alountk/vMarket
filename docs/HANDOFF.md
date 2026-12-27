@@ -1,0 +1,41 @@
+# Handoff de vMarket
+
+Punto de entrada para retomar trabajo en el repositorio. Estado revisado el 27 de diciembre de 2026; no se verificó el despliegue en vivo.
+
+## Primero
+
+1. Revisar [estado y roadmap](PROJECT_STATUS.md).
+2. Confirmar con operaciones que los secretos mencionados históricamente en [SECURITY.md](../SECURITY.md) se rotaron y que se revisaron los registros de acceso. El repositorio no puede confirmar estas acciones.
+3. Antes de trabajar en chat, usar PostgreSQL: el fallback en memoria no registra `IChatService`.
+
+## Comandos habituales
+
+```bash
+dotnet restore Videogames.sln
+dotnet build Videogames.sln
+dotnet test Videogames.sln
+
+cd Videogames.Web
+npm ci
+npm run lint
+npm run build
+npm run test:e2e
+```
+
+Playwright configura sus servidores en los puertos API `5017` y web `3100`. Evita reutilizar procesos locales si el resultado debe ser reproducible.
+
+## Despliegue
+
+- Para desarrollo local: `docker-compose.yml`.
+- Para un stack remoto manual: `docker-compose.deploy.yml`.
+- Para Arcane/Portainer siguiendo la versión publicada: `deploy/arcane-stack.yml`.
+- Versión de imagen registrada en el último manifiesto: `main-60-273fd3d` (`deploy/release.json`). Confirmar el estado del servicio en la plataforma de despliegue antes de asumir que está ejecutándose.
+
+Las variables públicas `NEXT_PUBLIC_*` de la web se insertan durante la build de Docker; cambiar solo variables de runtime en el stack no reconstruye esos valores.
+
+## Documentación a mantener
+
+- Mantén funcionalidades y prioridades en `docs/PROJECT_STATUS.md`.
+- Mantén endpoints en `API_ENDPOINTS.md` al cambiar controladores o contratos.
+- Mantén instrucciones de desarrollo y despliegue en el README raíz.
+- No copies secretos, tokens ni cadenas de conexión a issues, documentación o logs.

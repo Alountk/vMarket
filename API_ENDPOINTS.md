@@ -1,128 +1,70 @@
-# API Endpoints Reference
+# Referencia de endpoints
 
-Base URL: `http://localhost:5017/api`
-
-## Authentication
-
-Protected endpoints require:
-
-`Authorization: Bearer <jwt>`
+Rutas basadas en los controladores actuales. URL de desarrollo habitual: `http://localhost:5017/api`. Los endpoints protegidos requieren `Authorization: Bearer <jwt>`.
 
 ## Auth
 
-### POST `/Auth/login`
+| Método | Ruta | Acceso | Descripción |
+| --- | --- | --- | --- |
+| `POST` | `/Auth/login` | Público | Inicio de sesión; devuelve token y usuario |
+| `POST` | `/Auth/google` | Público | Intercambio de credencial Google |
+| `POST` | `/Auth/apple` | Público | Intercambio de credencial Apple |
+| `POST` | `/Auth/register-email/send-code` | Público | Envía código de verificación |
+| `POST` | `/Auth/register-email/confirm` | Público | Confirma código y marca email verificado |
 
-- Auth: Public
-- Body:
-
-```json
-{
-  "email": "john@example.com",
-  "password": "SecurePassword123"
-}
-```
-
-- 200:
-
-```json
-{
-  "token": "eyJhbGciOi...",
-  "user": {
-    "id": "8f4f5d76-66a5-4dff-b3cb-8a5f1c9a130f",
-    "firstName": "John",
-    "lastName": "Doe",
-    "email": "john@example.com",
-    "address": "123 Main St",
-    "city": "Madrid",
-    "country": "ES",
-    "phone": "+34123456789",
-    "createdAt": "2026-03-26T10:00:00Z",
-    "updatedAt": "2026-03-26T10:00:00Z"
-  }
-}
-```
-
-- 401: `{ "error": "Invalid credentials" }`
+El registro de usuario se realiza mediante `POST /Users`.
 
 ## Users
 
-### POST `/Users`
+Todos los endpoints requieren autenticación excepto `POST /Users`.
 
-- Auth: Public
-- Body: `CreateUserDto`
-- 201: `UserDto`
-
-### GET `/Users/{id}`
-
-- Auth: Bearer token
-- 200: `UserDto`
-
-### GET `/Users`
-
-- Auth: Bearer token
-- 200: `UserDto[]`
-
-### GET `/Users/email/{email}`
-
-- Auth: Bearer token
-- 200: `UserDto`
-
-### PUT `/Users/{id}`
-
-- Auth: Bearer token
-- Body: `UpdateUserDto`
-- 204: No Content
-
-### DELETE `/Users/{id}`
-
-- Auth: Bearer token
-- 204: No Content
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| `POST` | `/Users` | Crea una cuenta; devuelve `AuthResponseDto` (token y usuario) |
+| `GET` | `/Users/{id}` | Obtiene usuario |
+| `GET` | `/Users` | Lista usuarios |
+| `GET` | `/Users/email/{email}` | Busca por email |
+| `PUT` | `/Users/{id}` | Actualiza perfil; devuelve usuario actualizado |
+| `DELETE` | `/Users/{id}` | Elimina usuario |
 
 ## Videogames
 
-### POST `/Videogames`
+Lecturas de catálogo son públicas. Las escrituras y el dashboard requieren autenticación. `POST /Videogames` requiere además email verificado.
 
-- Auth: Bearer token
-- Body: `CreateVideogameDto`
-- 201: `VideogameDto`
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| `GET` | `/Videogames` | Lista anuncios; admite `page` opcional y `pageSize` (por defecto 12) |
+| `GET` | `/Videogames/{id}` | Obtiene anuncio |
+| `GET` | `/Videogames/seller/my-items` | Anuncios del usuario autenticado; `page` y `pageSize` (por defecto 1 y 20) |
+| `POST` | `/Videogames` | Crea anuncio; email verificado requerido |
+| `PUT` | `/Videogames/{id}` | Actualiza anuncio |
+| `DELETE` | `/Videogames/{id}` | Elimina anuncio |
 
-### GET `/Videogames`
+## Chat
 
-- Auth: Public
-- 200: `VideogameDto[]`
+Los endpoints requieren autenticación. Iniciar una conversación también requiere email verificado.
 
-### GET `/Videogames/{id}`
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| `POST` | `/Chat/conversations/{videogameId}` | Inicia o recupera conversación para un anuncio |
+| `GET` | `/Chat/conversations` | Lista conversaciones del usuario |
+| `GET` | `/Chat/conversations/{conversationId}/messages` | Lista mensajes; el usuario debe participar |
+| `POST` | `/Chat/conversations/{conversationId}/read` | Marca mensajes como leídos |
 
-- Auth: Public
-- 200: `VideogameDto`
-
-### PUT `/Videogames/{id}`
-
-- Auth: Bearer token
-- Body: `UpdateVideogameDto`
-- 204: No Content
-
-### DELETE `/Videogames/{id}`
-
-- Auth: Bearer token
-- 204: No Content
+Hub SignalR: `/hubs/chat`. El hub requiere JWT; el cliente envía `access_token` en la query de conexión.
 
 ## Images
 
-### POST `/Images/upload`
+Subidas requieren autenticación. Lectura de imagen y metadatos son públicas.
 
-- Auth: Bearer token
-- Content-Type: `multipart/form-data`
-- Form field: `file`
-- 200: `{ "fileName": "uuid.jpg" }`
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| `POST` | `/Images/presigned-upload` | Solicita URL temporal de subida (JSON) |
+| `POST` | `/Images/upload` | Subida multipart heredada; límite de 5 MiB |
+| `POST` | `/Images/upload-minio` | Ruta multipart heredada; límite de 5 MiB |
+| `GET` | `/Images/{fileName}` | Redirige a URL temporal de lectura |
+| `GET` | `/Images/{fileName}/metadata` | Obtiene metadatos |
 
-### GET `/Images/{fileName}`
+## Health
 
-- Auth: Public
-- 302: Redirect to presigned URL
-
-## Authorization Policy Notes
-
-- Marketplace catalog (`GET /Videogames` and `GET /Videogames/{id}`) should remain public for anonymous browsing.
-- User data endpoints remain protected due to personally identifiable information.
-- Write operations (`POST`, `PUT`, `DELETE`) remain protected for videogame and image upload resources.
+`GET /api/Health` expone el endpoint de salud de la API.
