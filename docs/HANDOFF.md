@@ -29,7 +29,7 @@ Playwright configura sus servidores en los puertos API `5017` y web `3100`. Evit
 - Para desarrollo local: `docker-compose.yml`.
 - Para un stack remoto manual: `docker-compose.deploy.yml`.
 - Para Arcane/Portainer siguiendo la versión publicada: `deploy/arcane-stack.yml`.
-- Versión de imagen registrada en el último manifiesto: `main-60-273fd3d` (`deploy/release.json`). Confirmar el estado del servicio en la plataforma de despliegue antes de asumir que está ejecutándose.
+- Versión de imagen: consulta `deploy/release.json` para el tag inmutable más reciente. Confirma el estado del servicio en la plataforma de despliegue antes de asumir que está ejecutándose.
 
 Las variables públicas `NEXT_PUBLIC_*` de la web se insertan durante la build de Docker; cambiar solo variables de runtime en el stack no reconstruye esos valores.
 

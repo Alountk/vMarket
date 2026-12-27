@@ -64,13 +64,18 @@ jobs:
         working-directory: Videogames.Web
         run: npm run lint
 
+      - name: Build
+        working-directory: Videogames.Web
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:5017/api
+
       - name: Install Playwright Browsers
         working-directory: Videogames.Web
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
         working-directory: Videogames.Web
-        continue-on-error: true
         run: npm run test:e2e
         env:
           # Ensuring Playwright handles the webserver internally via config
