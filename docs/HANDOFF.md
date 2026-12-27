@@ -6,7 +6,7 @@ Punto de entrada para retomar trabajo en el repositorio. Estado revisado el 27 d
 
 1. Revisar [estado y roadmap](PROJECT_STATUS.md).
 2. Confirmar con operaciones que los secretos mencionados históricamente en [SECURITY.md](../SECURITY.md) se rotaron y que se revisaron los registros de acceso. El repositorio no puede confirmar estas acciones.
-3. Antes de trabajar en chat, usar PostgreSQL: el fallback en memoria no registra `IChatService`.
+3. El fallback en memoria incluye chat para desarrollo local; sus conversaciones y mensajes se pierden al reiniciar. Usa PostgreSQL si necesitas persistencia.
 
 ## Comandos habituales
 

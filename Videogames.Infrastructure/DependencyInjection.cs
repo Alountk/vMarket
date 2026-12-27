@@ -38,7 +38,7 @@ public static class DependencyInjection
 
             services.AddSingleton<IVideogameRepository, InMemoryVideogameRepository>();
             services.AddSingleton<IUserRepository, InMemoryUserRepository>();
-            // Note: InMemoryChatService would go here if implemented
+            services.AddSingleton<IChatService, InMemoryChatService>();
         }
 
         // Configuration
