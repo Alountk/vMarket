@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Generated GHCR release tags are version identifiers, not API keys"
+condition = "AND"
+regexTarget = "line"
+paths = ["^deploy/(release\\.json|arcane-stack\\.yml)$"]
+regexes = ["ghcr\\.io/alountk/vmarket-(api|web):main-[0-9]+-[a-f0-9]{7}"]

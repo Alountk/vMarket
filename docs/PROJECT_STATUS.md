@@ -25,7 +25,7 @@ vMarket tiene una base full stack amplia y funcionalidades principales implement
 ## CI y entrega
 
 - `.github/workflows/ci.yml` restaura, compila y ejecuta pruebas .NET; para frontend ejecuta `npm ci`, lint, build de producción y pruebas Playwright bloqueantes.
-- El mismo workflow escanea el árbol actual con Gitleaks y falla al detectar un secreto. El checkout superficial no audita el historial completo.
+- El mismo workflow escanea el árbol actual con Gitleaks y falla al detectar un secreto. Solo se permite el patrón de tags versionados de las imágenes; el checkout superficial no audita el historial completo.
 - `.github/workflows/docker-release.yml` publica imágenes versionadas y actualiza los manifiestos de deploy.
 - `deploy/release.json` contiene el tag inmutable de la última release que terminó de publicar CI. Ese valor cambia con cada push a `main`; no acredita por sí solo la salud del servicio.
 - No se consultó el servicio en producción. La presencia de un tag o manifiesto no acredita que el despliegue esté sano o actualizado.
