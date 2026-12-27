@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { mockVideogameApi } from './support/videogame-fixture';
 
 /**
  * Product — Blueprint migration (Phase 3, Work Unit 3.3).
@@ -16,6 +17,7 @@ import { test, expect, type Page } from '@playwright/test';
  * and navigate to /product/:id directly.
  */
 async function firstProductId(page: Page): Promise<string> {
+  await mockVideogameApi(page);
   const id = await page.evaluate(async () => {
     const bases = ['http://localhost:5017/api', 'http://127.0.0.1:5017/api'];
     for (const base of bases) {

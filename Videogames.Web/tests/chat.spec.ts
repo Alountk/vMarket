@@ -171,7 +171,7 @@ test.describe('Real-time Messaging E2E Flow', () => {
       { token: buildSignedJwt(mockUser.id), user: mockUser }
     );
 
-    await page.goto(`http://localhost:3000/product/${videogameId}`);
+    await page.goto(`/product/${videogameId}`);
 
     const contactSellerButton = page.getByRole('button', { name: /Contact Seller/i });
     await expect(contactSellerButton).toBeVisible({ timeout: 30000 });

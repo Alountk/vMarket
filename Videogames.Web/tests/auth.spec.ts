@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const mockedAuthResponse = {
-  token: '',
+  token: 'mock-e2e-token',
   user: {
     id: '11111111-1111-1111-1111-111111111111',
     firstName: 'Auth',
@@ -32,7 +32,7 @@ test.describe('Authentication Flow', () => {
     await page.locator('input[name="password"]').fill('StrongPassword123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
 
-    await expect(page).toHaveURL('http://localhost:3000/');
+    await expect(page).toHaveURL('/');
     await expect(page.getByText('Hi Auth!')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
   });
@@ -50,7 +50,7 @@ test.describe('Authentication Flow', () => {
     await page.locator('input[name="email"]').fill(mockedAuthResponse.user.email);
     await page.locator('input[name="password"]').fill('StrongPassword123!');
     await page.getByRole('button', { name: /Sign In/i }).click();
-    await expect(page).toHaveURL('http://localhost:3000/');
+    await expect(page).toHaveURL('/');
     await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Sign out' }).click();

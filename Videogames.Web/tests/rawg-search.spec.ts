@@ -66,7 +66,7 @@ test.describe('RAWG API Search Integration', () => {
     await page.locator('input[name="email"]').fill(RAWG_TEST_USER.email);
     await page.locator('input[name="password"]').fill(RAWG_TEST_USER.password);
     await page.getByRole('button', { name: 'Sign In' }).click();
-    await expect(page).toHaveURL('http://localhost:3000/', { timeout: 15000 });
+    await expect(page).toHaveURL('/', { timeout: 15000 });
 
     await page.goto('/create');
     await expect(page).toHaveURL(/\/create/, { timeout: 15000 });

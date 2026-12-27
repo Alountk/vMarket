@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { DEFAULT_E2E_USER, ensureE2EUser, loginAsUser } from './support/auth';
+import { mockVideogameApi } from './support/videogame-fixture';
 
 /**
  * Create — Blueprint migration + edit flow (Phase 3, Work Unit 3.4).
@@ -11,6 +12,7 @@ import { DEFAULT_E2E_USER, ensureE2EUser, loginAsUser } from './support/auth';
  *   - Blueprint mono inputs and stepper/PROGRESS bar.
  */
 async function firstProductId(page: Page): Promise<string> {
+  await mockVideogameApi(page);
   const id = await page.evaluate(async () => {
     for (const base of ['http://localhost:5017/api', 'http://127.0.0.1:5017/api']) {
       try {

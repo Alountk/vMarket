@@ -29,6 +29,9 @@ test.describe('messages — blueprint comms sheet', () => {
   });
 
   test('renders the blueprint conversation shell without overflow', async ({ page }) => {
+    await page.route('**/api/Chat/conversations', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+    });
     await loginAsUser(page, DEFAULT_E2E_USER);
     await page.waitForLoadState('networkidle');
     await page.goto('/messages');
