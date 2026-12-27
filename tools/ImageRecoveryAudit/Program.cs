@@ -836,6 +836,9 @@ static List<FrontendAssetUsage> LoadFrontendAssetReferences(string sourceDirecto
 
     var results = new List<FrontendAssetUsage>();
     var referenceRegex = new Regex(@"/assets/[A-Za-z0-9_./-]+", RegexOptions.Compiled);
+    var resolverRegex = new Regex(
+        @"resolveFrontendAssetSrc\s*\(\s*[""'](?<path>/?assets/[A-Za-z0-9_./-]+)[""']\s*\)",
+        RegexOptions.Compiled);
 
     foreach (var file in Directory.EnumerateFiles(sourceDirectory, "*", SearchOption.AllDirectories))
     {
@@ -850,10 +853,17 @@ static List<FrontendAssetUsage> LoadFrontendAssetReferences(string sourceDirecto
         for (var index = 0; index < lines.Length; index++)
         {
             var line = lines[index];
-            var matches = referenceRegex.Matches(line);
-            foreach (Match match in matches)
+            var matches = referenceRegex.Matches(line)
+                .Select(match => match.Value)
+                .Concat(resolverRegex.Matches(line).Select(match => match.Groups["path"].Value))
+                .Select(assetPath => assetPath.StartsWith("/", StringComparison.Ordinal)
+                    ? assetPath
+                    : $"/{assetPath}")
+                .Where(assetPath => !assetPath.Contains("...", StringComparison.Ordinal))
+                .Distinct(StringComparer.Ordinal);
+
+            foreach (var assetPath in matches)
             {
-                var assetPath = match.Value;
                 if (!string.IsNullOrWhiteSpace(assetPath))
                 {
                     results.Add(new FrontendAssetUsage(assetPath, relativeFile, index + 1));
