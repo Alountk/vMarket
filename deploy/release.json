@@ -1,6 +1,6 @@
 {
-  "appVersion": "main-63-fd5f4b9",
-  "gitSha": "fd5f4b9bf0ecca89eff9a494c91585d78d4b0a84",
-  "apiImage": "ghcr.io/alountk/vmarket-api:main-63-fd5f4b9",
-  "webImage": "ghcr.io/alountk/vmarket-web:main-63-fd5f4b9"
+  "appVersion": "main-64-03d0c9f",
+  "gitSha": "03d0c9f235003e2eb70092ae607112215e75e74d",
+  "apiImage": "ghcr.io/alountk/vmarket-api:main-64-03d0c9f",
+  "webImage": "ghcr.io/alountk/vmarket-web:main-64-03d0c9f"
 }
